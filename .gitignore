@@ -5,18 +5,6 @@ node_modules/
 **/node_modules/
 
 # =========================
-# Environment Variables
-# =========================
-.env
-.env.*
-**/.env
-**/.env.*
-
-# Keep example env files if created
-!.env.example
-!**/.env.example
-
-# =========================
 # React / Build Files
 # =========================
 build/
