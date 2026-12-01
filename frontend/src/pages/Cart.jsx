@@ -6,6 +6,8 @@ import { Link } from "react-router-dom";
 function Cart() {
   const { cartItems, setCartItems } = useCart();
 
+  const API_URL = process.env.API_URL;
+
   const increaseQuantity = (id) => {
     setCartItems(
       cartItems.map((item) =>
@@ -93,7 +95,7 @@ function Cart() {
                 {cartItems.map((item) => (
                   <div className="cart-item" key={item.id}>
                     <div className="cart-item-image">
-                      <img src={`http://localhost:5000${item.image}`} alt={item.name} />
+                      <img src={`${API_URL}${item.image}`} alt={item.name} />
                     </div>
 
                     <div className="cart-item-info">

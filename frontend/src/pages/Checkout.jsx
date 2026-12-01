@@ -8,6 +8,8 @@ import axios from "axios";
 function Checkout() {
   const { cartItems } = useCart();
 
+  const API_URL = process.env.API_URL;
+
   const [formData, setFormData] = useState({
     fullName: "",
     phone: "",
@@ -59,7 +61,7 @@ function Checkout() {
       };
 
       const response = await axios.post(
-        "http://localhost:5000/api/orders",
+        `${API_URL}/api/orders`,
         orderData,
       );
 
@@ -246,7 +248,7 @@ function Checkout() {
                 <div className="checkout-item" key={item.id}>
                   <div className="checkout-item-image">
                     <img
-                      src={`http://localhost:5000${item.image}`}
+                      src={`${API_URL}${item.image}`}
                       alt={item.name}
                     />
                   </div>

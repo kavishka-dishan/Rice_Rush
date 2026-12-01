@@ -10,6 +10,9 @@ import { useCart } from "../context/CartContext";
 import { getFoods } from "../services/foodService";
 
 function Menu() {
+
+  //Backend URL - change this to your deployed backend URL
+  const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
   const { cartItems, setCartItems } = useCart();
 
   const [foods, setFoods] = useState([]);
@@ -174,7 +177,7 @@ function Menu() {
                 <div className="menu-food-card" key={food._id}>
                   <div className="menu-food-image">
                     <img
-                      src={`http://localhost:5000${food.image}`}
+                      src={`${BACKEND_URL}${food.image}`}
                       alt={food.name}
                     />
 

@@ -1,9 +1,10 @@
 import axios from "axios";
 
-const API_URL = "http://localhost:5000/api/contact";
+
+const API_URL = process.env.API_URL;
 
 export const sendContactMessage = async (contactData) => {
-  const response = await axios.post(API_URL, contactData);
+  const response = await axios.post(`${API_URL}/api/contact`, contactData);
 
   return response.data;
 };
